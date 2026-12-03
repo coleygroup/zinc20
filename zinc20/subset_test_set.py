@@ -48,8 +48,8 @@ preserved) and a sibling .ids.txt.
 Usage:
     python ./zinc20/subset_test_set.py \\
         --input  test_set/test_1000.sdf \\
-        --output test_set/test_300.sdf \\
-        --n-per-charge 100 --mw-min 225 --mw-max 400 --mw-bin 25
+        --output test_set/test_300_mwuniform.sdf \\
+        --n-per-charge 100 --mw-min 225 --mw-max 500 --mw-bin 25
 """
 
 import argparse
@@ -285,8 +285,8 @@ def main() -> None:
                         help="Molecules per charge class (default: 100).")
     parser.add_argument('--mw-min', type=float, default=225.0,
                         help="Lower MW bound, inclusive (default: 225).")
-    parser.add_argument('--mw-max', type=float, default=400.0,
-                        help="Upper MW bound, exclusive (default: 400).")
+    parser.add_argument('--mw-max', type=float, default=500.0,
+                        help="Upper MW bound, exclusive (default: 500).")
     parser.add_argument('--mw-bin', type=float, default=25.0,
                         help="MW bin width for the uniform quota (default: 25).")
     parser.add_argument('--ecfp-weight', type=float, default=0.5,
