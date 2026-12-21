@@ -12,8 +12,11 @@
 #   sbatch 180_bundle_release.sh          # Step 1: one task per tar
 #   bash   180_bundle_release.sh summary  # Step 2: completeness check + TAR_MD5SUMS.txt
 #
-# Upload everything in RELEASE_TAR_DIR: the tars, MD5SUMS.txt (per HDF5) and
-# TAR_MD5SUMS.txt (per tar).  See "Using the released files" in the README.
+# Upload the tars in RELEASE_TAR_DIR plus zinc20_checksums.zip, which holds
+# MD5SUMS.txt (per HDF5) and TAR_MD5SUMS.txt (per tar) in a zinc20_checksums/
+# folder:  mkdir zinc20_checksums && cp "$RELEASE_TAR_DIR"/*MD5SUMS.txt zinc20_checksums/
+#          && zip -rX zinc20_checksums.zip zinc20_checksums
+# See "Using the released files" in the README.
 
 #SBATCH --job-name=zinc20_180_bundle_release
 #SBATCH --output=logs/%x_%A_%a.out

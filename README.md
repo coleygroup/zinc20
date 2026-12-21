@@ -137,16 +137,19 @@ inside.
 
 ### Using the released files
 The Zenodo record holds 10 tars (`zinc20_xtb_molblock_charges_AAA-BBB.tar`, 7–9 GB each,
-81.5 GB in total), `TAR_MD5SUMS.txt` (one checksum per tar) and `MD5SUMS.txt` (one checksum
-per HDF5 file).
+81.5 GB in total) and `zinc20_checksums.zip`, which unzips to a `zinc20_checksums/` folder
+holding `TAR_MD5SUMS.txt` (one checksum per tar) and `MD5SUMS.txt` (one checksum per HDF5
+file).
 
 1. Check the downloads and extract them. Each tar holds a run of `molblock_charges_NNN.h5`
-   files with no directory, so extract them into a folder of their own:
+   files with no directory, so extract them into a folder of their own. Run these commands
+   from the folder that holds the downloaded tars and `zinc20_checksums.zip`:
    ```bash
-   md5sum -c TAR_MD5SUMS.txt
+   unzip zinc20_checksums.zip
+   md5sum -c zinc20_checksums/TAR_MD5SUMS.txt
    mkdir -p release
    for t in zinc20_xtb_molblock_charges_*.tar; do tar -xf "$t" -C release; done
-   (cd release && md5sum -c ../MD5SUMS.txt)
+   (cd release && md5sum -c ../zinc20_checksums/MD5SUMS.txt)
    ```
    You can delete each tar once it has been extracted. To get one file only, name it:
    `tar -xf zinc20_xtb_molblock_charges_000-009.tar -C release molblock_charges_003.h5`.
